@@ -33,20 +33,30 @@ Tagline: *Don't Buy New. Buy Unused.* / *Build More. Waste Less.*
 - [API Endpoints](docs/api-endpoints.md)
 - [Compliance & Domain Rules](docs/compliance-notes.md)
 
-## Team Work Division (4 Members)
+## Team Work Division (4 Members — 10-Day Delivery Target)
 
-Work is split by directory boundaries so all 4 developers can build in parallel across Sprints 1-4 with minimal merge conflicts. See [docs/team-work-distribution.md](docs/team-work-distribution.md) for the full sprint-by-sprint checklist per member. Replace `Member 1..4` with assigned team names before Sprint 1 kickoff.
+Work is split by directory boundaries so all 4 developers ship the MVP in parallel within **10 days** with minimal merge conflicts. See [docs/team-work-distribution.md](docs/team-work-distribution.md) for the full Day 1–10 breakdown per member.
 
-| Member | Role | Owned Directories | MVP Deliverables (Phase 1) | Phase 2 Follow-On |
-|---|---|---|---|---|
-| **Member 1** | Mobile Lead (Buyer App & Core Shell) | `apps/mobile/src/app/`, `navigation/`, `theme/`, `store/`, `screens/auth/`, `screens/buyer/` (except chat/offer/checkout) | React Native role-switch shell, OTP & Google login, Maps PIN/location setup, Buyer Home feed, Search, Filters (`5/10/25/50 km`), Product Details (batch/shade & badges), Seller Profile, Wishlist, My Orders, Notifications | Project Shopping Basket (`MyProjects`), Order Tracking UI |
-| **Member 2** | Mobile Engineer (Seller App, Chat & Offers) | `apps/mobile/src/screens/seller/`, `components/`, `services/`, `utils/`, plus `screens/buyer/` (`ChatScreen`, `OfferScreen`, `CheckoutScreen`, `OrderConfirmationScreen`) | API client, image compression & signed S3/Cloudinary upload flow, Seller Onboarding & KYC upload, Add Product (8 categories, units, batch/shade), Inventory management, In-app Chat, Make/Counter/Accept Offer flow, Order Confirmation & pickup handovers | Listing Assistant UI, Earnings/Payout screens, Seller Subscriptions UI |
-| **Member 3** | Backend & Database Engineer | `services/api/src/` (`server.ts`, `config/`, `common/`, `models/`, `modules/`), `packages/shared/`, `infra/` | Local MongoDB setup, 23 Mongoose schemas, Pune PIN & category seeds, OTP/JWT auth, RBAC guards, signed upload URLs, listing CRUD, `2dsphere` + Atlas Search queries, offers & chat APIs, atomic `Inventory` stock lock on orders, FCM push, `AuditLogs` | Gateway payments & RBI split payouts, 14-point Inspections API, Tempo Deliveries API, Listing Assistant & Subscriptions APIs |
-| **Member 4** | Admin Web, Public Site & QA Engineer | `apps/admin/`, `apps/web/`, `services/api/tests/` | Next.js Admin login & RBAC staff permissions, Overview KPI dashboard, Seller KYC verification queue, Listing moderation queue (Approve/Reject/Remove), User & Order management, Audit Logs viewer, `apps/web` Pune corridor landing pages, API smoke/integration tests | Payments/Payouts/Refunds/Disputes admin consoles, Inspection & Delivery dispatch panels, Marketing coupons UI |
+| Member | Assigned Developer | Role | Owned Directories | MVP Deliverables (10-Day Target) | Phase 2 Follow-On |
+|---|---|---|---|---|---|
+| **Member 1** | **Sanket Tale** | Mobile Lead (Buyer App & Core Shell) | `apps/mobile/src/app/`, `navigation/`, `theme/`, `store/`, `screens/auth/`, `screens/buyer/` (discovery, product, wishlist, orders) | Role-switch shell, OTP & Google login, Maps PIN setup, Buyer Home feed, Search, Filters (`5/10/25/50 km`), Product Details (batch/shade & badges), Seller Profile, Wishlist, My Orders, Notifications | Project Shopping Basket (`MyProjects`), Order Tracking UI |
+| **Member 2** | **Sakshi Rajput** | Mobile Engineer (Seller App, Chat & Offers) | `apps/mobile/src/screens/seller/`, `components/`, `services/`, `utils/`, plus `screens/buyer/` (`ChatScreen`, `OfferScreen`, `CheckoutScreen`, `OrderConfirmationScreen`) | API client, image compression & signed uploads, Seller Onboarding & KYC upload, Add Product (8 categories, units, batch/shade), Inventory tabs, Chat, Offer/Counter-offer flow, Checkout & pickup handovers | Listing Assistant UI, Earnings/Payout screens, Seller Subscriptions UI |
+| **Member 3** | **Sakshi Kumbhar** | Backend & Database Engineer | `services/api/src/` (`server.ts`, `config/`, `common/`, `models/`, `modules/`), `packages/shared/`, `infra/` | Local MongoDB setup, 23 Mongoose schemas, Pune PIN & category seeds, OTP/JWT auth, RBAC guards, signed upload URLs, listing CRUD, `2dsphere` + Atlas Search queries, offers & chat APIs, atomic `Inventory` stock lock on orders, FCM push, `AuditLogs` | Gateway payments & RBI split payouts, 14-point Inspections API, Tempo Deliveries API, Listing Assistant & Subscriptions APIs |
+| **Member 4** | **Aakanksha Buchade** | Admin Web, Public Site & QA Engineer | `apps/admin/`, `apps/web/`, `services/api/tests/` | Next.js Admin login & RBAC staff permissions, Overview KPI dashboard, Seller KYC verification queue, Listing moderation queue (Approve/Reject/Remove), User & Order management, Audit Logs viewer, `apps/web` Pune corridor landing pages, API smoke/QA tests | Payments/Payouts/Refunds/Disputes admin consoles, Inspection & Delivery dispatch panels, Marketing coupons UI |
+
+### 10-Day Fast-Track Milestones
+
+- **Day 1 (Design & Setup):** UI wireframes/brand theme (`#173B32`, `#E5A52B`, `#F5F3EC`, `#242A29`), repo/Docker setup, core DB schemas, Auth/OTP APIs, Mobile Auth + Role-Switch shell, Admin Login + RBAC shell.
+- **Day 2 (Seller Supply & Moderation):** Pre-signed media uploads + compression, Seller Onboarding/Add Product/Inventory UI, Buyer Home + Categories UI, Admin Categories/KYC Verification/Listing Moderation queue.
+- **Day 3 (Geo-Search & Offers):** `2dsphere` radius (`5/10/25/50 km`) + filter APIs, Buyer Search/Filters/Product Details/Wishlist UI, Offer + Counter-offer flow, `apps/web` Pune corridor landing pages.
+- **Days 4–5 (Chat & Order Lock):** Buyer-Seller Chat, atomic `Inventory` stock reservation lock, Checkout + Order Confirmation + Seller Order Management, Admin KPIs + Orders.
+- **Days 6–7 (Notifications & Integration):** FCM push, Reviews, Support, Admin Audit Logs + Users/Sellers management, end-to-end integration across mobile, admin, and API.
+- **Days 8–9 (QA & Staging):** Mid-range Android device testing, 4G upload/concurrency checks, Sentry setup, staging deploy.
+- **Day 10 (Release Readiness):** Production Android APK/AAB build, Web/Admin production deploy, final sign-off with Anurag Nand.
 
 ### Collaboration & Branch Rules
 
-- Branch from `main` using clear prefixes: `feat/m1-...`, `feat/m2-...`, `feat/m3-...`, `feat/m4-...`.
-- Coordinate any changes to `packages/shared/` or `docs/api-endpoints.md` with Member 3 and Member 1 before merging so mobile, web, and API types stay aligned.
+- Branch from `main` using clear prefixes: `feat/sanket-...`, `feat/sakshi-r-...`, `feat/sakshi-k-...`, `feat/aakanksha-...`.
+- Coordinate any changes to `packages/shared/` or `docs/api-endpoints.md` with Sakshi Kumbhar and Sanket Tale before merging so mobile, web, and API types stay aligned.
 - Run `npm run typecheck` before opening a pull request into `main`.
 
