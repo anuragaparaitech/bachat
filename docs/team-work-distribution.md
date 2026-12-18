@@ -1,10 +1,10 @@
-# BACHAT 10-Day Team Work Distribution Plan
+# BACHAT Team Work Distribution & Development Plan
 
 **Project Lead:** Anurag Nand  
 **Engineering Team:** Aparaitech Software, Pune (`aparaitech.org`)  
-**Target Timeline:** 10 Days (Core MVP Build + End-to-End QA + Release Build)
+**Scope:** Core MVP Build, Integration, QA & Release Readiness
 
-This document maps day-by-day tasks across the four assigned engineers so everyone builds in parallel across separate folders with minimal merge conflicts.
+This document maps tasks and exact repository folder paths across the four assigned engineers so everyone builds in parallel with minimal merge conflicts.
 
 ---
 
@@ -12,95 +12,93 @@ This document maps day-by-day tasks across the four assigned engineers so everyo
 
 | Member | Developer | Role | Owned Folders |
 |---|---|---|---|
-| **Member 1** | **Sanket Tale** | Mobile Lead (Buyer App & Core Shell) | `apps/mobile/src/app/`, `navigation/`, `theme/`, `store/`, `screens/auth/`, `screens/buyer/` (discovery, product, wishlist, orders, profile) |
-| **Member 2** | **Sakshi Rajput** | Mobile Engineer (Seller App, Chat & Offers) | `apps/mobile/src/screens/seller/`, `components/`, `services/`, `utils/`, `screens/buyer/` (`ChatScreen`, `OfferScreen`, `CheckoutScreen`, `OrderConfirmationScreen`) |
-| **Member 3** | **Sakshi Kumbhar** | Backend & Database Engineer | `services/api/src/` (`server.ts`, `config/`, `common/`, `models/`, `modules/`), `packages/shared/`, `infra/` |
-| **Member 4** | **Aakanksha Buchade** | Admin Web, Public Site & QA Engineer | `apps/admin/`, `apps/web/`, `services/api/tests/` |
+| **Member 1** | **Sanket Tale** | Mobile Lead (Buyer App & Core Shell) | `apps/mobile/src/app/`, `apps/mobile/src/navigation/`, `apps/mobile/src/theme/`, `apps/mobile/src/store/`, `apps/mobile/src/hooks/`, `apps/mobile/src/screens/auth/`, `apps/mobile/src/screens/buyer/` (discovery, product details, wishlist, orders, profile) |
+| **Member 2** | **Sakshi Rajput** | Mobile Engineer (Seller App, Chat & Offers) | `apps/mobile/src/screens/seller/`, `apps/mobile/src/components/`, `apps/mobile/src/services/`, `apps/mobile/src/utils/`, `apps/mobile/src/screens/buyer/` (`ChatScreen`, `OfferScreen`, `CheckoutScreen`, `OrderConfirmationScreen`) |
+| **Member 3** | **Sakshi Kumbhar** | Backend & Database Engineer | `services/api/src/config/`, `services/api/src/common/`, `services/api/src/models/`, `services/api/src/modules/`, `services/api/src/server.ts`, `packages/shared/src/`, `infra/` |
+| **Member 4** | **Aakanksha Buchade** | Admin Web, Public Site & QA Engineer | `apps/admin/src/app/`, `apps/admin/src/components/`, `apps/admin/src/lib/`, `apps/admin/src/services/`, `apps/web/src/`, `services/api/tests/` |
 
 ---
 
-## Day 1: Design Alignment, Repo Setup, Auth & Core Shells
+## Day 1: Design Alignment, Repo Setup, Schemas & Auth Shells
 
-- **Sanket Tale (Member 1):**
-  - Finalize Buyer mobile wireframes/UI flow in BACHAT brand colors (`#173B32`, `#E5A52B`, `#F5F3EC`, `#242A29`) using `packages/shared/src/theme.ts`.
-  - Initialize React Native app providers (`app/`), global store (`store/`), and role-switching navigation (`AuthStack`, `BuyerTabs`, `SellerTabs`).
-  - Build `SplashScreen`, `OnboardingScreen`, `RegisterScreen`, `OtpVerificationScreen`, and `LocationSetupScreen` (GPS + PIN picker).
-- **Sakshi Rajput (Member 2):**
-  - Finalize Seller mobile wireframes (Onboarding, Add Product, Inventory, Chat/Offer modal).
-  - Build shared API client with JWT token injection/refresh in `apps/mobile/src/services/` and reusable UI components (`components/`).
-  - Build `SellerOnboardingScreen`, `SellerRegisterScreen`, and `IdentityVerificationScreen`.
-- **Sakshi Kumbhar (Member 3):**
-  - Start local MongoDB (`infra/docker/docker-compose.yml`), configure `services/api/src/config/env.ts` and database connection.
-  - Design and implement core Mongoose models: `user.model.ts`, `buyer-profile.model.ts`, `seller-profile.model.ts`, `business.model.ts`, `address.model.ts`, `verification-record.model.ts`, `audit-log.model.ts`.
-  - Implement `modules/auth/` (`POST /otp/request`, `POST /otp/verify`, `POST /google`, `POST /refresh`), `modules/users/`, `modules/businesses/`, and JWT/RBAC middleware.
-  - Seed 8 material categories (`packages/shared/src/categories.ts`) and Pune launch PINs (`infra/scripts/pune-launch-zones.json`).
-- **Aakanksha Buchade (Member 4):**
-  - Finalize Admin Dashboard & Public Web UI design (`apps/admin` & `apps/web`) matching `#173B32` / `#E5A52B` / `#F5F3EC` tokens.
-  - Build Next.js Admin `/login`, authenticated sidebar shell, and `/staff-permissions` RBAC view.
-  - Set up `apps/admin/src/services/` API client and Day 1 auth smoke tests in `services/api/tests/integration/`.
+- **Sanket Tale (Member 1)** — Folders: `apps/mobile/src/theme/`, `apps/mobile/src/app/`, `apps/mobile/src/navigation/`, `apps/mobile/src/store/`, `apps/mobile/src/screens/auth/`
+  - Design Buyer mobile screen layouts (`Splash`, `Onboarding`, `OTP`, `Location Setup`, `Home`, `Search`, `Product Details`) in BACHAT colors (`#173B32`, `#E5A52B`, `#F5F3EC`, `#242A29`).
+  - Configure theme tokens from `packages/shared/src/theme.ts` inside `apps/mobile/src/theme/index.ts`.
+  - Set up root providers (`apps/mobile/src/app/`), state store (`apps/mobile/src/store/`), and role-switching navigation (`apps/mobile/src/navigation/` for `AuthStack`, `BuyerTabs`, `SellerTabs`).
+  - Build `SplashScreen`, `OnboardingScreen`, `RegisterScreen`, `OtpVerificationScreen`, and `LocationSetupScreen` inside `apps/mobile/src/screens/auth/`.
+- **Sakshi Rajput (Member 2)** — Folders: `apps/mobile/src/services/`, `apps/mobile/src/components/`, `apps/mobile/src/screens/seller/`
+  - Design Seller mobile screens (`Onboarding`, `KYC`, `Add Product`, `Inventory`, `Chat/Offer` modal).
+  - Build shared API client (JWT token injection + refresh) in `apps/mobile/src/services/` and reusable inputs/buttons/badges in `apps/mobile/src/components/`.
+  - Build `SellerOnboardingScreen`, `SellerRegisterScreen`, and `IdentityVerificationScreen` inside `apps/mobile/src/screens/seller/`.
+- **Sakshi Kumbhar (Member 3)** — Folders: `infra/docker/`, `infra/scripts/`, `packages/shared/src/`, `services/api/src/config/`, `services/api/src/common/`, `services/api/src/models/`, `services/api/src/modules/`
+  - Start local MongoDB via `infra/docker/docker-compose.yml` and configure `services/api/src/config/env.ts` + DB connection.
+  - Design and implement core schemas in `services/api/src/models/`: `user.model.ts`, `buyer-profile.model.ts`, `seller-profile.model.ts`, `business.model.ts`, `address.model.ts`, `verification-record.model.ts`, `audit-log.model.ts`.
+  - Build `services/api/src/modules/auth/`, `users/`, `businesses/`, and JWT/RBAC middleware in `services/api/src/common/middleware/auth-context.ts`.
+  - Seed 8 categories (`packages/shared/src/categories.ts`) and Pune launch PINs (`infra/scripts/pune-launch-zones.json`).
+- **Aakanksha Buchade (Member 4)** — Folders: `apps/admin/src/app/(auth)/login/`, `apps/admin/src/app/(dashboard)/staff-permissions/`, `apps/admin/src/components/`, `apps/admin/src/services/`, `services/api/tests/integration/`
+  - Design Admin Dashboard & Public Web layouts in `#173B32` / `#E5A52B` / `#F5F3EC`.
+  - Build Next.js Admin `/login`, sidebar shell (`apps/admin/src/components/`), and `/staff-permissions` RBAC view.
+  - Set up `apps/admin/src/services/` API client and Day 1 Auth smoke tests in `services/api/tests/integration/`.
 
-**Day 1 Sync Gate:** Mobile OTP login + role switch + Admin login work end-to-end against local `services/api`.
+**Day 1 Sync Gate:** Mobile OTP login, role switch, and Admin login work end-to-end against local `services/api`.
 
 ---
 
 ## Day 2: Seller Supply Flow, Media Uploads & Admin Moderation
 
-- **Sanket Tale (Member 1):**
-  - Build Buyer `HomeScreen` (search bar, 8 categories carousel, nearby feed, featured deals, recent listings).
-  - Build `CategoriesScreen` and connect category + nearby feeds to Sakshi Kumbhar's endpoints.
-- **Sakshi Rajput (Member 2):**
-  - Build mobile image compression + signed S3/Cloudinary upload helper in `apps/mobile/src/services/`.
-  - Build `AddProductScreen` (category, brand, model, specs, quantity/unit, original vs. selling price, condition, invoice upload, tile batch/shade fields, pickup/delivery flags).
-  - Build `ImageUploadScreen`, `SellerDashboardScreen`, and `InventoryScreen` (Pending, Active, Paused, Reserved, Sold tabs).
-- **Sakshi Kumbhar (Member 3):**
-  - Implement `category.model.ts`, `listing.model.ts`, `inventory.model.ts`, `product-image.model.ts`.
-  - Implement `modules/categories/` and `modules/listings/` (`POST /listings`, `GET /listings/mine`, `PATCH /listings/:id`, `GET /listings/:id`, pre-signed upload endpoint) with `acceptance-rules.ts` and tile batch/shade checks.
-  - Add Admin verification & moderation endpoints (`/admin/verifications`, `/admin/listings/:id/moderate`) with `AuditLogs` entries.
-- **Aakanksha Buchade (Member 4):**
-  - Build Admin `/categories` and `/verifications` pages (approve/reject Level 1 Seller & Level 2 Document KYC).
-  - Build Admin `/listings` moderation queue (inspect photos, verify batch/invoice flags, Approve / Reject / Remove).
-  - Build `/users` and `/sellers` pages (view profile, suspend/block accounts).
+- **Sanket Tale (Member 1)** — Folders: `apps/mobile/src/screens/buyer/`, `apps/mobile/src/hooks/`
+  - Build `HomeScreen` (search bar, 8 categories carousel, nearby listings, best deals, recent listings) and `CategoriesScreen` in `apps/mobile/src/screens/buyer/`.
+  - Add reusable data-fetching hooks in `apps/mobile/src/hooks/` connected to `GET /api/v1/categories` and listings endpoints.
+- **Sakshi Rajput (Member 2)** — Folders: `apps/mobile/src/services/`, `apps/mobile/src/screens/seller/`
+  - Build image compression + pre-signed S3/Cloudinary upload helper in `apps/mobile/src/services/`.
+  - Build `AddProductScreen`, `ImageUploadScreen`, `SellerDashboardScreen`, and `InventoryScreen` (Pending, Active, Paused, Reserved, Sold tabs; edit, pause, stock update, delete) inside `apps/mobile/src/screens/seller/`.
+- **Sakshi Kumbhar (Member 3)** — Folders: `services/api/src/models/`, `services/api/src/common/constants/`, `services/api/src/modules/categories/`, `listings/`, `verification/`, `admin/`
+  - Implement `category.model.ts`, `listing.model.ts`, `inventory.model.ts`, `product-image.model.ts` in `services/api/src/models/`.
+  - Build `modules/categories/` and `modules/listings/` (`POST /listings`, `GET /listings/mine`, `PATCH /listings/:id`, `GET /listings/:id`, signed upload endpoint) enforcing `services/api/src/common/constants/acceptance-rules.ts` and tile batch/shade rules.
+  - Build `modules/verification/` and `modules/admin/` endpoints (`/admin/verifications`, `/admin/listings/:id/moderate`) with `AuditLogs` entries.
+- **Aakanksha Buchade (Member 4)** — Folders: `apps/admin/src/app/(dashboard)/categories/`, `verifications/`, `listings/`, `sellers/`, `users/`
+  - Build `/categories` management screen and `/verifications` queue (Level 1 Seller & Level 2 Document KYC approval).
+  - Build `/listings` moderation queue (inspect photos, batch/invoice flags, Approve / Reject / Remove) and `/users` + `/sellers` account controls.
 
-**Day 2 Sync Gate:** Seller uploads compressed photos & creates listing on mobile -> Admin approves on web -> listing goes live.
+**Day 2 Sync Gate:** Seller creates a listing with compressed photos on mobile -> Admin approves on web -> listing goes `active` in MongoDB.
 
 ---
 
-## Day 3: Hyperlocal Geo-Search, Product Details, Offers & Public Web
+## Day 3: Geo-Search, Product Details, Offers & Public Web
 
-- **Sanket Tale (Member 1):**
-  - Build `SearchScreen`, `SearchResultsScreen`, and `FiltersModal` (price range, condition, min quantity, `5/10/25/50 km` radius, brand, category, verification tier, invoice/delivery flags, sort).
+- **Sanket Tale (Member 1)** — Folders: `apps/mobile/src/screens/buyer/`
+  - Build `SearchScreen`, `SearchResultsScreen`, `FiltersModal` (price, condition, min qty, `5/10/25/50 km` radius, brand, category, verification tier, invoice/delivery flags, sort).
   - Build `ProductDetailsScreen` (gallery, specs, discount %, batch/shade, verification badge, approximate distance, pickup/delivery flags), `SellerProfileScreen`, and `WishlistScreen`.
-- **Sakshi Rajput (Member 2):**
-  - Build `OfferScreen` (buyer price/quantity offer sheet) and `OffersReceivedScreen` (seller accept/reject/counter flow).
-  - Build `apps/mobile/src/utils/` helpers (INR formatting, distance display, unit conversion helpers).
-- **Sakshi Kumbhar (Member 3):**
-  - Configure `2dsphere` geospatial index on `Listings.location` and Atlas Search text index.
-  - Implement `modules/search/` (`GET /search` supporting all filters, PIN fallback, and radius queries via `common/utils/geo.ts`, masking exact pickup street address until order confirmation).
-  - Implement `modules/wishlist/` and `modules/offers/` (`offer.model.ts`, create/counter/accept/reject + expiry).
-- **Aakanksha Buchade (Member 4):**
-  - Build `apps/web/` landing pages (homeowners, contractors, dealers; Pune Phase 1 corridor pages for Hinjawadi, Wakad, Tathawade, Baner, Ravet; supplier lead form).
-  - Build Admin `/inventory` page and add search/filter/offer API tests in `services/api/tests/`.
+- **Sakshi Rajput (Member 2)** — Folders: `apps/mobile/src/screens/buyer/`, `apps/mobile/src/screens/seller/`, `apps/mobile/src/utils/`
+  - Build `OfferScreen` in `apps/mobile/src/screens/buyer/` and `OffersReceivedScreen` in `apps/mobile/src/screens/seller/`.
+  - Build INR formatting, distance labels, and unit conversion helpers (`sq_ft`, `boxes`, `meters`, `pieces`, `lots`) in `apps/mobile/src/utils/`.
+- **Sakshi Kumbhar (Member 3)** — Folders: `services/api/src/models/`, `services/api/src/common/utils/`, `services/api/src/modules/search/`, `wishlist/`, `offers/`
+  - Configure `2dsphere` index on `Listings.location` and Atlas Search text index on name, brand, model, specs.
+  - Build `modules/search/` using `services/api/src/common/utils/geo.ts` (PIN + radius queries, hiding exact pickup street address until order confirmation).
+  - Implement `offer.model.ts`, `modules/wishlist/`, and `modules/offers/` (make, counter, accept, reject, expiry).
+- **Aakanksha Buchade (Member 4)** — Folders: `apps/web/src/app/`, `apps/web/src/components/`, `apps/web/src/lib/`, `apps/admin/src/app/(dashboard)/inventory/`, `services/api/tests/integration/`
+  - Build public landing pages and Pune Phase 1 corridor SEO pages (Hinjawadi, Wakad, Tathawade, Baner, Ravet) + supplier lead form in `apps/web/src/`.
+  - Build Admin `/inventory` screen and search/filter/offer tests in `services/api/tests/integration/`.
 
 **Day 3 Sync Gate:** Buyer searches within 5-50 km, filters results, inspects product details, saves to wishlist, and sends an offer.
 
 ---
 
-## Days 4-10 Execution Roadmap
+## Subsequent Development Phases (Completion & Release)
 
-### Days 4-5: In-App Chat, Atomic Stock Reservation & Order Flow
-- **Sanket Tale:** Build `MyOrdersScreen`, `NotificationsScreen`, `SupportScreen`, `ProfileScreen`, `SettingsScreen`.
-- **Sakshi Rajput:** Build `ChatScreen`, `CheckoutScreen` (pickup vs. delivery + tile batch warning), `OrderConfirmationScreen`, `OrderManagementScreen`, `PickupScheduleScreen`.
-- **Sakshi Kumbhar:** Implement `chat.model.ts`, `order.model.ts`, `review.model.ts`, `notification.model.ts`, `dispute.model.ts`; build `modules/chats/`, `modules/orders/` (atomic `Inventory` stock lock on order confirm + restock on cancel), `modules/reviews/`, FCM push, and `/admin/overview` + `/admin/orders` + `/admin/audit-logs`.
-- **Aakanksha Buchade:** Build Admin `/overview` KPI dashboard, `/orders` management, and `/audit-logs` viewer.
+### Phase A — Chat, Atomic Order Lock & Admin Operations
+- **Sanket Tale (`apps/mobile/src/screens/buyer/`):** `MyOrdersScreen`, `NotificationsScreen`, `SupportScreen`, `ProfileScreen`, `SettingsScreen`.
+- **Sakshi Rajput (`apps/mobile/src/screens/buyer/` & `seller/`):** `ChatScreen`, `CheckoutScreen` (pickup vs. delivery + tile batch warning), `OrderConfirmationScreen`, `OrderManagementScreen`, `PickupScheduleScreen`, `ReviewsScreen`, `SellerSettingsScreen`.
+- **Sakshi Kumbhar (`services/api/src/models/` & `modules/`):** `chat.model.ts`, `order.model.ts`, `review.model.ts`, `notification.model.ts`, `dispute.model.ts`; `modules/chats/`, `modules/reviews/`, `modules/orders/` (atomic `Inventory` stock lock + cancellation rollback), FCM push notifications, `/admin/overview`, `/admin/orders`, `/admin/audit-logs`.
+- **Aakanksha Buchade (`apps/admin/src/app/(dashboard)/`):** `/overview` KPI dashboard, `/orders` console, and `/audit-logs` viewer.
 
-### Days 6-7: Integration, Reviews, Error States & API Polish
-- **Sanket Tale & Sakshi Rajput:** Connect FCM deep-links, offline/empty/error states, `ReviewsScreen`, `SellerSettingsScreen`, and end-to-end mobile flow polish.
-- **Sakshi Kumbhar:** Finalize all remaining Mongoose schema stubs (`payments`, `payouts`, `inspections`, `deliveries`, `coupons`, `subscriptions`) cleanly for Phase 2 readiness, rate limiting, and Sentry server hooks.
-- **Aakanksha Buchade:** Run full API + UI integration test suite and verify RBAC & audit log coverage across all admin routes.
+### Phase B — Integration, Real-Device QA, Staging & Release Build
+- **Sanket Tale & Sakshi Rajput (`apps/mobile/`):** End-to-end device QA on mid-range Android phones over 4G, offline/error states, signed Android APK/AAB release candidate.
+- **Sakshi Kumbhar (`services/api/` & `infra/`):** Complete remaining Phase 2 model stubs (`payment`, `payout`, `inspection`, `delivery`, `coupon`, `subscription`), rate limiting, Sentry hooks, staging deploy (`ap-south-1`).
+- **Aakanksha Buchade (`apps/admin/`, `apps/web/`, `services/api/tests/`):** Full regression & concurrency test suite, production Admin & Web deploy, release sign-off with **Anurag Nand**.
 
-### Days 8-9: Real-Device Android QA & Staging Deployment
-- **All 4 Members:** Test on mid-range Android devices on 4G networks, verify concurrent stock-lock safety, photo compression retries, geo-radius edge cases across Pune PINs, deploy staging API (`ap-south-1` Atlas) + Next.js Admin/Web.
-
-### Day 10: Release Packaging & Sign-Off
-- **Sanket Tale & Sakshi Rajput:** Build signed Android APK/AAB release candidate.
-- **Sakshi Kumbhar & Aakanksha Buchade:** Lock production environment configs, run smoke checks on production endpoints, and complete final release walkthrough with **Anurag Nand**.
+### Phase C — Post-Launch Expansion (Phase 2)
+- **Sanket Tale:** `MyProjectsScreen` (Project Shopping Basket), `Match My Project` UI, live `OrderTrackingScreen`.
+- **Sakshi Rajput:** `PaymentScreen`, `ListingAssistantScreen`, `EarningsScreen`, `PayoutHistoryScreen`, `SellerAnalyticsScreen`.
+- **Sakshi Kumbhar:** `modules/payments/`, `modules/payouts/` (RBI-compliant split settlements), `modules/inspections/` (14-point checklist), `modules/deliveries/`, `modules/subscriptions/`, `modules/assistant/`.
+- **Aakanksha Buchade:** Admin `/payments`, `/payouts`, `/refunds`, `/disputes`, `/inspections`, `/deliveries`, `/subscriptions`, `/marketing`, `/analytics`.
