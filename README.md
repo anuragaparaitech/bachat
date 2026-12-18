@@ -1,16 +1,33 @@
-# BACHAT
+# BACHAT Platform Workspace
 
-**Don't Buy New. Buy Unused.**  
-**Build More. Waste Less.**
+Internal product and engineering repository for **BACHAT** (Pune, Maharashtra), maintained by the engineering team at **Aparaitech Software, Pune** (`https://aparaitech.org`), led by **Anurag Nand**.
 
-BACHAT is an in-house construction surplus marketplace being built by **Aparaitech Software, Pune** (`https://aparaitech.org`), led by **Anurag Nand**.
+Tagline: *Don't Buy New. Buy Unused.* / *Build More. Waste Less.*
 
-## Repository Contents
+## Workspace Layout
 
-- `bachat-platform/` — Monorepo starter structure for engineering teams (`apps/mobile`, `apps/admin`, `apps/web`, `services/api`, `packages/shared`, `infra/`, `docs/`).
-- `BACHAT_Project_Blueprint.md` / `BACHAT_Project_Blueprint_Aparaitech.pdf` / `BACHAT_Project_Blueprint_Aparaitech.docx` — Complete 40-section startup business plan and product specification.
-- `BACHAT_Implementation_Plan_Aparaitech.pdf` — Engineering implementation plan, sprint breakdown, and folder structure reference.
+- `apps/mobile` — React Native (Android-first, iOS-ready) mobile app with role-based Buyer and Seller workflows.
+- `apps/admin` — Next.js / React internal control panel for verification, listing moderation, orders, payouts, disputes, and staff RBAC.
+- `apps/web` — Next.js public website and Pune local SEO landing pages.
+- `services/api` — Node.js + TypeScript REST/WebSocket API backed by MongoDB (23 collections) and Atlas Search.
+- `packages/shared` — Shared TypeScript types, brand palette tokens, category lists, status enums, and Indian input validators.
+- `infra` — Local Docker Compose (MongoDB + API), environment setup notes, and Pune seed scripts.
+- `docs` — Engineering implementation plan, schema notes, API contract, screen map, and compliance checklist.
 
-## Quick Start for Developers
+## Getting Started (Local Dev)
 
-Open `bachat-platform/README.md` and `bachat-platform/docs/implementation-plan.md` for local setup, database collections, API routes, and Sprint 1 tasks.
+1. Copy `.env.example` inside `services/api`, `apps/mobile`, `apps/admin`, and `apps/web` to `.env` / `.env.local` and fill local values.
+2. Start local MongoDB:
+   ```bash
+   docker compose -f infra/docker/docker-compose.yml up -d
+   ```
+3. Install dependencies from the repo root once package workspaces are initialized, then start services individually per each app's `package.json`.
+
+## Key Reference Docs
+
+- [Implementation Plan](docs/implementation-plan.md)
+- [Folder Structure Guide](docs/folder-structure.md)
+- [Database Schema (23 Collections)](docs/database-schema.md)
+- [Screen Map (62 Screens)](docs/screen-map.md)
+- [API Endpoints](docs/api-endpoints.md)
+- [Compliance & Domain Rules](docs/compliance-notes.md)
