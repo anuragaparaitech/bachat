@@ -1,0 +1,17 @@
+{
+  "city": "Pune",
+  "state": "Maharashtra",
+  "phase1_corridors": [
+    { "area": "Hinjawadi", "pincodes": ["411057"] },
+    { "area": "Wakad", "pincodes": ["411057"] },
+    { "area": "Tathawade", "pincodes": ["411033"] },
+    { "area": "Baner", "pincodes": ["411045"] },
+    { "area": "Ravet", "pincodes": ["412101"] }
+  ],
+  "phase2_corridors": [
+    { "area": "Balewadi", "pincodes": ["411045"] },
+    { "area": "Pimple Saudagar", "pincodes": ["411027"] },
+    { "area": "Kharadi", "pincodes": ["411014"] },
+    { "area": "Hadapsar", "pincodes": ["411028"] }
+  ]
+}
