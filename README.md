@@ -26,6 +26,7 @@ Tagline: *Don't Buy New. Buy Unused.* / *Build More. Waste Less.*
 ## Key Reference Docs
 
 - [Implementation Plan](docs/implementation-plan.md)
+- [Team Work Distribution (4 Members)](docs/team-work-distribution.md)
 - [Folder Structure Guide](docs/folder-structure.md)
 - [Database Schema (23 Collections)](docs/database-schema.md)
 - [Screen Map (62 Screens)](docs/screen-map.md)
@@ -34,7 +35,7 @@ Tagline: *Don't Buy New. Buy Unused.* / *Build More. Waste Less.*
 
 ## Team Work Division (4 Members)
 
-Work is split by directory boundaries so all 4 developers can build in parallel across Sprints 1-4 with minimal merge conflicts. Replace `Member 1..4` with assigned team names before Sprint 1 kickoff.
+Work is split by directory boundaries so all 4 developers can build in parallel across Sprints 1-4 with minimal merge conflicts. See [docs/team-work-distribution.md](docs/team-work-distribution.md) for the full sprint-by-sprint checklist per member. Replace `Member 1..4` with assigned team names before Sprint 1 kickoff.
 
 | Member | Role | Owned Directories | MVP Deliverables (Phase 1) | Phase 2 Follow-On |
 |---|---|---|---|---|
