@@ -9,6 +9,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@bachat/shared": "*"
+    "@bachat/shared": "*",
+    "axios": "^1.22.0",
+    "react-native-image-picker": "^8.3.0",
+    "react-native-keychain": "^11.0.0"
   }
 }
