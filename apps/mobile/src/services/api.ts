@@ -2,10 +2,9 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { tokenStorage } from './tokenStorage';
 
 // Android emulator reaches your computer at 10.0.2.2.
-// On a real phone use your PC's IP (run `ipconfig`), e.g. http://192.168.1.5:5000/api/v1
-// Check the backend port with your backend teammate.
+// On a real phone use your PC's IP (run `ipconfig`), e.g. http://192.168.1.5:4000/api/v1
 export const API_BASE_URL = __DEV__
-  ? 'http://10.0.2.2:5000/api/v1'
+  ? 'http://10.0.2.2:4000/api/v1'
   : 'https://your-production-url/api/v1';
 
 export const api = axios.create({ baseURL: API_BASE_URL, timeout: 20000 });

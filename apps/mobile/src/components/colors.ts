@@ -1,16 +1,12 @@
 import { theme } from '../theme';
 
-// Colors matched to the final design image.
-// The two greens/yellow are estimated by eye: ask the designer for the exact codes.
+const c = theme.colors; // official BACHAT palette from @bachat/shared
+
 export const colors = {
-  ...theme.colors,
-  primary: '#1B6B3A',      // main green (buttons)
-  primaryDark: '#0F4A27',  // dark green (hero cards)
-  accent: '#F5A623',       // yellow button
-  secondary: '#F5A623',
-  bg: '#FFFFFF',
-  surface: '#F4F6F2',      // light grey-green (inputs, chips, upload boxes)
-  border: '#E2E5E0',
-  success: '#2E9B3F',
-  error: '#D33A3A',
+  ...c,                      // primary #173B32, secondary #E5A52B, background #F5F3EC, text, muted, border, white
+  accent: c.secondary,       // yellow #E5A52B
+  bg: c.background,          // off-white #F5F3EC
+  surface: '#ECE9DD',        // light tint of the off-white (inputs, chips, upload boxes)
+  success: '#2E9B3F',        // not in the shared palette yet
+  error: '#D33A3A',          // not in the shared palette yet
 };
