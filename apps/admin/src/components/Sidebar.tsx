@@ -6,7 +6,11 @@ import { logout } from "@/services/auth";
 const NAV = [
   { href: "/overview", label: "Overview" },
   { href: "/staff-permissions", label: "Staff & Permissions" },
-  // add more as teammates build pages: listings, users, orders, KYC
+  { href: "/kyc", label: "Seller KYC" },
+  { href: "/listings", label: "Listings" },
+  { href: "/users", label: "Users" },
+  { href: "/orders", label: "Orders" },
+  { href: "/audit-logs", label: "Audit Logs" },
 ];
 
 export default function Sidebar() {
