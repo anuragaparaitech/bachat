@@ -1,9 +1,18 @@
-// NOTE: the endpoint paths are assumptions. Match them to services/api.
-export type Row = { id: string } & Record<string, string | number>;
-export type Action = { label: string; status: string };
+// Endpoints follow docs/api-endpoints.md. Field names and PATCH bodies are
+// not documented yet: confirm them with the backend developer.
+export type Row = { id: string; status?: string } & Record<string, string | number | undefined>;
+
+export type Action = {
+  label: string;
+  next: string;        // status shown after success
+  from: string[];      // show the button only for these statuses
+  needsReason?: boolean;
+};
+
 export type Resource = {
   title: string;
   endpoint: string;
+  updateSuffix?: string;
   columns: { key: string; label: string }[];
   actions: Action[];
   sample: Row[];
@@ -12,24 +21,26 @@ export type Resource = {
 export const RESOURCES = {
   kyc: {
     title: "Seller KYC Verification",
-    endpoint: "/admin/kyc",
+    endpoint: "/admin/verifications",
     columns: [
       { key: "seller", label: "Seller" },
+      { key: "level", label: "Level" },
       { key: "document", label: "Document" },
       { key: "status", label: "Status" },
     ],
     actions: [
-      { label: "Approve", status: "APPROVED" },
-      { label: "Reject", status: "REJECTED" },
+      { label: "Approve", next: "approved", from: ["pending"] },
+      { label: "Reject", next: "rejected", from: ["pending"], needsReason: true },
     ],
     sample: [
-      { id: "k1", seller: "Sample Seller A", document: "GST certificate", status: "PENDING" },
-      { id: "k2", seller: "Sample Seller B", document: "Business proof", status: "PENDING" },
+      { id: "k1", seller: "Sample Seller A", level: 1, document: "GST certificate", status: "pending" },
+      { id: "k2", seller: "Sample Seller B", level: 2, document: "Purchase invoice", status: "pending" },
     ],
   },
   listings: {
     title: "Listing Moderation",
     endpoint: "/admin/listings",
+    updateSuffix: "/moderate",
     columns: [
       { key: "title", label: "Listing" },
       { key: "seller", label: "Seller" },
@@ -37,49 +48,43 @@ export const RESOURCES = {
       { key: "status", label: "Status" },
     ],
     actions: [
-      { label: "Approve", status: "APPROVED" },
-      { label: "Reject", status: "REJECTED" },
-      { label: "Remove", status: "REMOVED" },
+      { label: "Approve", next: "active", from: ["pending"] },
+      { label: "Reject", next: "rejected", from: ["pending"], needsReason: true },
+      { label: "Remove", next: "removed", from: ["active"], needsReason: true },
     ],
     sample: [
-      { id: "l1", title: "Marble tiles", seller: "Sample Seller A", price: 899, status: "PENDING" },
-      { id: "l2", title: "Cement bags", seller: "Sample Seller B", price: 250, status: "PENDING" },
+      { id: "l1", title: "Marble tiles", seller: "Sample Seller A", price: 899, status: "pending" },
+      { id: "l2", title: "Cement bags", seller: "Sample Seller B", price: 250, status: "pending" },
     ],
   },
   users: {
     title: "User Management",
     endpoint: "/admin/users",
+    updateSuffix: "/status",
     columns: [
       { key: "name", label: "Name" },
-      { key: "email", label: "Email" },
       { key: "role", label: "Role" },
       { key: "status", label: "Status" },
     ],
     actions: [
-      { label: "Block", status: "BLOCKED" },
-      { label: "Activate", status: "ACTIVE" },
+      { label: "Block", next: "blocked", from: ["active"], needsReason: true },
+      { label: "Activate", next: "active", from: ["blocked"] },
     ],
     sample: [
-      { id: "u1", name: "Sample Buyer", email: "buyer@example.com", role: "BUYER", status: "ACTIVE" },
-      { id: "u2", name: "Sample Seller", email: "seller@example.com", role: "SELLER", status: "ACTIVE" },
+      { id: "u1", name: "Sample Buyer", role: "buyer", status: "active" },
+      { id: "u2", name: "Sample Seller", role: "seller", status: "active" },
     ],
   },
   orders: {
-    title: "Order Management",
+    title: "Order Monitoring",
     endpoint: "/admin/orders",
     columns: [
-      { key: "orderNo", label: "Order" },
-      { key: "buyer", label: "Buyer" },
+      { key: "orderNumber", label: "Order" },
       { key: "total", label: "Total (Rs)" },
       { key: "status", label: "Status" },
     ],
-    actions: [
-      { label: "Mark shipped", status: "SHIPPED" },
-      { label: "Cancel", status: "CANCELLED" },
-    ],
-    sample: [
-      { id: "o1", orderNo: "SAMPLE-001", buyer: "Sample Buyer", total: 1498, status: "PLACED" },
-    ],
+    actions: [],
+    sample: [{ id: "o1", orderNumber: "SAMPLE-001", total: 1498, status: "confirmed" }],
   },
   auditLogs: {
     title: "Audit Logs",
@@ -90,8 +95,6 @@ export const RESOURCES = {
       { key: "action", label: "Action" },
     ],
     actions: [],
-    sample: [
-      { id: "a1", time: "Sample time", actor: "Sample Admin", action: "Approved a listing" },
-    ],
+    sample: [{ id: "a1", time: "Sample time", actor: "Sample Admin", action: "Approved a listing" }],
   },
 } satisfies Record<string, Resource>;

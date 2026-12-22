@@ -11,6 +11,7 @@ const NAV = [
   { href: "/users", label: "Users" },
   { href: "/orders", label: "Orders" },
   { href: "/audit-logs", label: "Audit Logs" },
+    { href: "/categories", label: "Categories" },
 ];
 
 export default function Sidebar() {

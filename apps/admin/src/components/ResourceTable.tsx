@@ -8,6 +8,7 @@ export default function ResourceTable({ resource }: { resource: Resource }) {
   const [isSample, setIsSample] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [busyId, setBusyId] = useState("");
 
   useEffect(() => {
     api
@@ -29,14 +30,25 @@ export default function ResourceTable({ resource }: { resource: Resource }) {
   }, [resource]);
 
   async function update(id: string, action: Action) {
+    let reason = "";
+    if (action.needsReason) {
+      reason = window.prompt(`Reason to ${action.label.toLowerCase()}:`)?.trim() ?? "";
+      if (!reason) return; // cancelled or left empty
+    } else if (!window.confirm(`${action.label} this record?`)) {
+      return;
+    }
     setError("");
+    setBusyId(id);
     try {
       if (!isSample) {
-        await api.patch(`${resource.endpoint}/${id}`, { status: action.status });
+        await api.patch(`${resource.endpoint}/${id}${resource.updateSuffix ?? ""}`,
+                        { status: action.next, reason });
       }
-      setRows((old) => old.map((r) => (r.id === id ? { ...r, status: action.status } : r)));
+      setRows((old) => old.map((r) => (r.id === id ? { ...r, status: action.next } : r)));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Update failed");
+    } finally {
+      setBusyId("");
     }
   }
 
@@ -64,8 +76,9 @@ export default function ResourceTable({ resource }: { resource: Resource }) {
                   {resource.columns.map((c) => <td key={c.key} style={cell}>{row[c.key]}</td>)}
                   {resource.actions.length > 0 && (
                     <td style={cell}>
-                      {resource.actions.map((a) => (
+                      {resource.actions.filter((a) => a.from.includes(row.status ?? "")).map((a) => (
                         <button key={a.label} className="btn" style={{ marginRight: 6 }}
+                                disabled={busyId === row.id}
                                 onClick={() => update(row.id, a)}>
                           {a.label}
                         </button>
