@@ -51,6 +51,8 @@ export default function SellerDashboardScreen({ navigation }: any) {
         </View>
 
         <Button title="+ Add New Listing" onPress={() => navigation.navigate('AddProduct')} />
+           <Button variant="outline" title="Offers Received" onPress={() => navigation.navigate('OffersReceived')} />
+
 
         <View style={s.head}>
           <Text style={s.sec}>My Listings</Text>
