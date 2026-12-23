@@ -97,4 +97,22 @@ export const RESOURCES = {
     actions: [],
     sample: [{ id: "a1", time: "Sample time", actor: "Sample Admin", action: "Approved a listing" }],
   },
+  // view only. GET /admin/inventory is not in docs/api-endpoints.md yet
+  inventory: {
+    title: "Inventory",
+    endpoint: "/admin/inventory",
+    columns: [
+      { key: "title", label: "Listing" },
+      { key: "seller", label: "Seller" },
+      { key: "availableQty", label: "Available" },
+      { key: "reservedQty", label: "Reserved" },
+      { key: "soldQty", label: "Sold" },
+      { key: "unit", label: "Unit" },
+    ],
+    actions: [],
+    sample: [
+      { id: "i1", title: "Marble tiles", seller: "Sample Seller A", availableQty: 120, reservedQty: 20, soldQty: 60, unit: "sq_ft" },
+      { id: "i2", title: "Cement bags", seller: "Sample Seller B", availableQty: 35, reservedQty: 0, soldQty: 15, unit: "bags" },
+    ],
+  },
 } satisfies Record<string, Resource>;
