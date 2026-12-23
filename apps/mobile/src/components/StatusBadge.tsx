@@ -6,7 +6,10 @@ const map = {
   approved: ['#E3F4E7', '#1C6B3A', 'Approved'],
   rejected: ['#FBE0E0', '#A32727', 'Rejected'],
   active: ['#E3F4E7', '#1C6B3A', 'Active'],
+  paused: ['#ECE9DD', '#55605E', 'Paused'],
+  reserved: ['#E3EEFB', '#1F5FA8', 'Reserved'],
   sold: ['#E9E9E9', '#444444', 'Sold'],
+  expired: ['#EEEEEE', '#777777', 'Expired'],
 } as const;
 
 export default function StatusBadge({ status }: { status: keyof typeof map }) {
